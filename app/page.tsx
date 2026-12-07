@@ -150,6 +150,23 @@ export default function Home() {
           Open to internships, career opportunities,
           and freelance projects.
         </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <a
+            href="mailto:nouralhuda.dev@gmail.com"
+            className="rounded-lg bg-cyan-400 px-8 py-4 font-bold text-black transition hover:bg-white"
+          >
+            Email Me
+          </a>
+
+          <a
+            href="https://github.com/nouralhuda-dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg border border-cyan-400 px-8 py-4 text-cyan-400 transition hover:bg-cyan-400/10"
+          >
+            View GitHub
+          </a>
+        </div>
       </section>
 
       {/* Footer */}
