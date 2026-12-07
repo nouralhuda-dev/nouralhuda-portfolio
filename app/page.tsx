@@ -1,4 +1,29 @@
+"use client";
+import { useEffect, useState } from "react";
 export default function Home() {
+  const code = `const developer = {
+name: "Nour Alhuda",
+focus: "Software Engineering",
+location: "Texas, USA",
+passion: "Building Solutions"
+};`;
+
+  const [typedCode, setTypedCode] = useState("");
+
+  useEffect(() => {
+    let index = 0;
+
+    const timer = setInterval(() => {
+      index++;
+      setTypedCode(code.slice(0, index));
+
+      if (index >= code.length) {
+        clearInterval(timer);
+      }
+    }, 45);
+
+    return () => clearInterval(timer);
+  }, [code]);
   const skills = [
     "C++",
     "HTML",
@@ -83,13 +108,9 @@ export default function Home() {
               <span className="h-3 w-3 rounded-full bg-green-400" />
             </div>
 
-            <pre className="overflow-x-auto text-sm leading-9 text-[#dba5b6]">
-              {`const developer = {
-name: "Nour Alhuda",
-focus: "Software Engineering",
-location: "Texas, USA",
-passion: "Building Solutions"
-};`}
+            <pre className="min-h-[216px] overflow-x-auto text-sm leading-9 text-[#dba5b6]">
+              {typedCode}
+              <span className="animate-pulse">|</span>
             </pre>
 
             <p className="mt-5 animate-pulse text-green-400">
