@@ -36,7 +36,7 @@ export default function Home() {
           </h1>
 
           <h2 className="mt-6 text-2xl text-gray-300">
-            Software Engineering Student & Web Developer
+            Web Developer | Software Engineering
           </h2>
 
           <p className="mt-6 max-w-xl leading-relaxed text-gray-400">
