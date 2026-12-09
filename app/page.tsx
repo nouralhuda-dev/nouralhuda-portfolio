@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 export default function Home() {
   const code = `const developer = {
@@ -160,67 +161,46 @@ passion: "Building Solutions"
       </section>
 
       {/* Projects */}
-      <section id="projects" className="mx-auto max-w-7xl px-8 py-24">
-        <p className="tracking-widest text-[#dba5b6]">03 / SELECTED WORK</p>
-
-        <h2 className="mt-5 text-4xl font-bold">
-          Featured Projects
-        </h2>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-
-          <article className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#35101c] to-[#171217] p-8 transition duration-300 hover:-translate-y-2">
-            <p className="text-sm text-[#dba5b6]">LIVE PROJECT</p>
-
-            <h3 className="mt-5 text-2xl font-bold">
-              Personal Portfolio
-            </h3>
-
-            <p className="mt-4 text-gray-400">
-              A responsive developer portfolio built with
-              Next.js, TypeScript, and Tailwind CSS.
-            </p>
-
-            <a
-              href="https://github.com/nouralhuda-dev/nouralhuda-portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-block text-[#dba5b6]"
-            >
-              View Source Code →
-            </a>
-          </article>
-
-          <article className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#35101c] to-[#171217] p-8 transition duration-300 hover:-translate-y-2">
-            <p className="text-sm text-[#dba5b6]">C++ APPLICATION</p>
-
-            <h3 className="mt-5 text-2xl font-bold">
-              Monster Arena
-            </h3>
-
-            <p className="mt-4 text-gray-400">
-              A battle simulation featuring automated
-              opponents, special abilities, and game logic.
-            </p>
-          </article>
-
-          <article className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#35101c] to-[#171217] p-8 transition duration-300 hover:-translate-y-2">
-            <p className="text-sm text-[#dba5b6]">IN PLANNING</p>
-
-            <h3 className="mt-5 text-2xl font-bold">
-              Air Flw X
-            </h3>
-
-            <p className="mt-4 text-gray-400">
-              A multilingual business website planned
-              for service requests and online bookings.
-            </p>
-          </article>
-
-        </div>
-      </section>
-
-      {/* Contact */}
+<section id="projects" className="mx-auto max-w-7xl px-8 py-24">
+<p className="tracking-widest text-[#dba5b6]">03 / SELECTED WORK</p>
+<h2 className="mt-5 text-4xl font-bold">Featured Projects</h2>
+<div className="mt-12 grid gap-6 md:grid-cols-2">
+{[
+{
+title: "Personal Portfolio",
+image: "personal-portfolio.png",
+alt: "Homepage of the burgundy developer portfolio",
+description: "I built this responsive website with Next.js, TypeScript, and Tailwind CSS to showcase my projects and make it easy to get in touch.",
+source: "https://github.com/nouralhuda-dev/nouralhuda-portfolio",
+},
+{
+title: "Monster Arena",
+image: "monster-arena.png",
+alt: "Monster Arena battle code in Visual Studio Code",
+description: "A C++ console game where players build monster teams and use special abilities in turn-based battles against a computer opponent.",
+},
+].map((project) => (
+<article key={project.title} className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#35101c] to-[#171217] p-5 sm:p-8">
+<div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10">
+<Image
+src={`/projects/${project.image}`}
+alt={project.alt}
+fill
+sizes="(min-width: 768px) 45vw, 85vw"
+className="object-cover object-top"
+/>
+</div>
+<h3 className="mt-6 text-2xl font-bold">{project.title}</h3>
+<p className="mt-4 text-gray-400">{project.description}</p>
+{project.source && (
+<a href={project.source} className="mt-6 inline-block text-[#dba5b6]">
+View Source Code
+</a>
+)}
+</article>
+))}
+</div>
+</section>{/* Contact */}
       <section id="contact" className="bg-[#800020]/10 px-8 py-28 text-center">
         <p className="tracking-widest text-[#dba5b6]">04 / CONTACT</p>
 
