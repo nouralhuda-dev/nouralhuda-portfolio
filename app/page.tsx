@@ -187,7 +187,7 @@ src={`/projects/${project.image}`}
 alt={project.alt}
 fill
 sizes="(min-width: 768px) 45vw, 85vw"
-className="object-cover object-top"
+className="object-contain"
 />
 </div>
 <h3 className="mt-6 text-2xl font-bold">{project.title}</h3>
