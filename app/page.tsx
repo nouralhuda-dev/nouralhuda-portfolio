@@ -1,240 +1,524 @@
 "use client";
-import Image from "next/image";
-import { useEffect, useState } from "react";
-export default function Home() {
-  const code = `const developer = {
-name: "Nour Alhuda",
-focus: "Software Engineering",
-location: "Texas, USA",
-passion: "Building Solutions"
-};`;
 
-  const [typedCode, setTypedCode] = useState("");
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+const projects = [
+  {
+    title: "Personal Portfolio",
+    category: "01 / WEB EXPERIENCE",
+    image: "/projects/personal-portfolio.png",
+    alt: "Original burgundy developer portfolio homepage",
+    description:
+      "A responsive home for my work, built with Next.js, TypeScript, and Tailwind CSS. Designed to connect thoughtful visuals with a clear, accessible experience.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    source: "https://github.com/nouralhuda-dev/nouralhuda-portfolio",
+  },
+  {
+    title: "Monster Arena",
+    category: "02 / SOFTWARE & PLAY",
+    image: "/projects/monster-arena.png",
+    alt: "Monster Arena C++ battle code in Visual Studio Code",
+    description:
+      "A C++ console game where players build monster teams and use special abilities in turn-based battles against a computer opponent. A study in game logic, file handling, and problem solving.",
+    tags: ["C++", "Game logic", "File I/O"],
+    source: null,
+  },
+];
+const skills = [
+  "C++",
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Tailwind CSS",
+  "Git",
+  "GitHub",
+];
+type Panel = "about" | "skills" | "contact" | "project" | null;
+
+export default function Home() {
+  const [room, setRoom] = useState<"gallery" | "desk">("gallery");
+  const [doorsOpen, setDoorsOpen] = useState(false);
+  const [warmLight, setWarmLight] = useState(true);
+  const [panel, setPanel] = useState<Panel>(null);
+  const [projectIndex, setProjectIndex] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const project = projects[projectIndex];
 
   useEffect(() => {
-    let index = 0;
+    const element = dialog.current;
+    if (!element || !panel) return;
+    element.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      element.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [panel]);
 
-    const timer = setInterval(() => {
-      index++;
-      setTypedCode(code.slice(0, index));
-
-      if (index >= code.length) {
-        clearInterval(timer);
-      }
-    }, 45);
-
-    return () => clearInterval(timer);
-  }, [code]);
-  const skills = [
-    "C++",
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Tailwind CSS",
-    "Git",
-    "GitHub",
-  ];
+  function showProject(index: number) {
+    setProjectIndex(index);
+    setPanel("project");
+  }
 
   return (
-    <main className="min-h-screen bg-[#100d10] text-[#f5f0eb]">
-
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-5 border-b border-white/10 bg-[#100d10]/90 px-8 py-6 backdrop-blur-xl">
-        <a href="#home" className="text-2xl font-bold tracking-widest text-[#dba5b6]">
-          NA.
+    <main className={`studio ${warmLight ? "lights-on" : "lights-soft"}`}>
+      <a className="skip-link" href="#experience">
+        Skip to the studio
+      </a>
+      <header className="site-header">
+        <a
+          className="wordmark"
+          href="#home"
+          onClick={() => setRoom("gallery")}
+          aria-label="Nour Alhuda, home"
+        >
+          NA<span>.</span>
         </a>
-
-        <div className="flex flex-wrap gap-6 text-sm text-gray-300">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section id="home" className="relative overflow-hidden px-8 py-28">
-        <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-[#800020]/40 blur-[130px]" />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-          <div>
-            <p className="mb-6 text-sm tracking-[0.35em] text-[#dba5b6]">
-              DESIGN. DEVELOP. INNOVATE.
-            </p>
-
-            <h1 className="text-5xl font-bold leading-tight md:text-7xl">
-              Nour Alhuda
+        <span className="header-note">THE DIGITAL STUDIO OF NOUR ALHUDA</span>
+        <a className="availability" href="mailto:nouralhuda.dev@gmail.com">
+          <span />
+          Let’s work together <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+      <section
+        className="experience"
+        id="experience"
+        aria-label="Interactive portfolio studio"
+      >
+        <div className="room-heading" id="home">
+          <p className="eyebrow">DESIGN. DEVELOP. INNOVATE.</p>
+          <h1>
+            Nour Alhuda
+            <br />
+            <em>Alsheblac.</em>
+          </h1>
+          <p className="introduction">
+            Web developer. Creative thinker.
+            <br />
+            Building thoughtful digital experiences.
+          </p>
+          <button className="text-link" onClick={() => setPanel("about")}>
+            A little about me <span aria-hidden="true">↗</span>
+          </button>
+          <div className="room-caption">
+            <span className="tiny-star" aria-hidden="true">
+              ✳
+            </span>
+            <p>
+              A small space.
               <br />
-              <span className="bg-gradient-to-r from-[#ce829a] to-[#f5f0eb] bg-clip-text text-transparent">
-                Alsheblac.
-              </span>
-            </h1>
-
-            <h2 className="mt-6 text-2xl text-gray-300">
-              Web Developer | Software Engineering
-            </h2>
-
-            <p className="mt-6 max-w-xl leading-relaxed text-gray-400">
-              Engineering ideas and building meaningful digital
-              experiences through creativity, clean code,
-              and modern technology.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="#projects"
-                className="rounded-xl bg-[#800020] px-8 py-4 font-semibold transition hover:bg-[#a52a4d]"
-              >
-                Explore My Work
-              </a>
-
-              <a
-                href="#contact"
-                className="rounded-xl border border-[#ce829a] px-8 py-4 transition hover:bg-white/10"
-              >
-                Contact Me
-              </a>
-            </div>
-          </div>
-
-          {/* Code Window */}
-          <div className="rounded-2xl border border-[#ce829a]/30 bg-white/5 p-7 shadow-2xl transition duration-500 hover:-translate-y-2">
-            <div className="mb-8 flex gap-2">
-              <span className="h-3 w-3 rounded-full bg-red-400" />
-              <span className="h-3 w-3 rounded-full bg-yellow-400" />
-              <span className="h-3 w-3 rounded-full bg-green-400" />
-            </div>
-
-            <pre className="min-h-[216px] overflow-x-auto text-sm leading-9 text-[#dba5b6]">
-              {typedCode}
-              <span className="animate-pulse">|</span>
-            </pre>
-
-            <p className="mt-5 animate-pulse text-green-400">
-              ● Ready to build.
+              <strong>A world of possibilities.</strong>
             </p>
           </div>
         </div>
-      </section>
-
-      {/* About */}
-      <section id="about" className="mx-auto max-w-7xl px-8 py-24">
-        <p className="tracking-widest text-[#dba5b6]">01 / ABOUT</p>
-
-        <h2 className="mt-5 text-4xl font-bold">
-          Technology meets creativity.
-        </h2>
-
-        <p className="mt-8 max-w-3xl text-lg leading-relaxed text-gray-400">
-          I am a web developer based in Dallas, Texas,
-          focused on building modern digital experiences,
-          solving problems, and developing user-friendly software.
-        </p>
-
-        <div className="mt-8 text-gray-300">
-          Education: Software Engineering — Dallas College
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section id="skills" className="mx-auto max-w-7xl px-8 py-24">
-        <p className="tracking-widest text-[#dba5b6]">02 / TECHNOLOGIES</p>
-
-        <h2 className="mt-5 text-4xl font-bold">
-          My Technical Toolkit
-        </h2>
-
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-5">
-          {skills.map((skill) => (
-            <div
-              key={skill}
-              className="rounded-xl border border-white/10 bg-white/5 p-6 text-center transition duration-300 hover:-translate-y-2 hover:border-[#ce829a]"
+        <div
+          className={`scene ${room === "desk" ? "desk-view" : "gallery-view"}`}
+        >
+          <div className="wall-lines" aria-hidden="true" />
+          <div className="scene-topline">
+            <span>
+              {room === "gallery"
+                ? "01 — THE PROJECT GALLERY"
+                : "02 — AT MY DESK"}
+            </span>
+            <button
+              className="light-switch"
+              onClick={() => setWarmLight(!warmLight)}
+              aria-pressed={warmLight}
+              aria-label="Warm lighting"
             >
-              {skill}
+              {warmLight ? "☼" : "☾"} <span>Lighting</span>
+            </button>
+          </div>
+          {room === "gallery" ? (
+            <div className="gallery-interior" key="gallery">
+              <div className={`cabinet ${doorsOpen ? "cabinet-open" : ""}`}>
+                <div className="cabinet-inside">
+                  <div className="cabinet-sign" aria-hidden="true">
+                    SELECTED WORKS <span>VOL. 01 — 2026</span>
+                  </div>
+                  <div className="shelf shelf-top">
+                    <div className="decor-books" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                    <button
+                      className="project-object portfolio-object"
+                      onClick={() => showProject(0)}
+                      disabled={!doorsOpen}
+                    >
+                      <span className="mini-browser" aria-hidden="true">
+                        <span>● ● ●</span>
+                        <strong>
+                          Nour
+                          <br />
+                          <em>Alhuda.</em>
+                        </strong>
+                        <i>DESIGN · DEVELOP · INNOVATE</i>
+                      </span>
+                      <span className="object-label">
+                        Personal Portfolio <span>↗</span>
+                      </span>
+                    </button>
+                    <div className="orb" aria-hidden="true" />
+                  </div>
+                  <div className="shelf shelf-bottom">
+                    <div className="sculpture" aria-hidden="true">
+                      <span />
+                      <span />
+                    </div>
+                    <button
+                      className="project-object arena-object"
+                      onClick={() => showProject(1)}
+                      disabled={!doorsOpen}
+                    >
+                      <span className="game-case" aria-hidden="true">
+                        <span>C++ / CONSOLE GAME</span>
+                        <strong>
+                          MONSTER
+                          <br />
+                          ARENA
+                        </strong>
+                        <i>✦</i>
+                      </span>
+                      <span className="object-label">
+                        Monster Arena <span>↗</span>
+                      </span>
+                    </button>
+                    <div className="stacked-books" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                  </div>
+                  <span className="cabinet-base" aria-hidden="true">
+                    CRAFTED WITH CURIOSITY.
+                  </span>
+                </div>
+                <div className="door door-left" aria-hidden="true">
+                  <span className="door-panel" />
+                  <i />
+                </div>
+                <div className="door door-right" aria-hidden="true">
+                  <span className="door-panel" />
+                  <i />
+                </div>
+                {!doorsOpen && (
+                  <button
+                    className="open-cabinet"
+                    onClick={() => setDoorsOpen(true)}
+                  >
+                    <span>Step inside</span>
+                    <strong>
+                      Open my work <span aria-hidden="true">↗</span>
+                    </strong>
+                  </button>
+                )}
+              </div>
+              <div className="cabinet-feet" aria-hidden="true">
+                <i />
+                <i />
+              </div>
+              <p className="scene-hint">
+                {doorsOpen
+                  ? "Choose an object to explore the project."
+                  : "A collection of ideas, brought to life."}
+              </p>
+              {doorsOpen && (
+                <button
+                  className="close-cabinet"
+                  onClick={() => setDoorsOpen(false)}
+                >
+                  Close the cabinet <span aria-hidden="true">↙</span>
+                </button>
+              )}
             </div>
-          ))}
+          ) : (
+            <div className="desk-interior" key="desk">
+              <div className="desk-print" aria-hidden="true">
+                <span>
+                  MAKE
+                  <br />
+                  <em>something</em>
+                  <br />
+                  MEANINGFUL.
+                </span>
+                <small>NOUR ALHUDA — DIGITAL STUDIO</small>
+              </div>
+              <div className="desk-surface">
+                <button
+                  className="laptop desk-object"
+                  onClick={() => setPanel("skills")}
+                  aria-label="Open laptop to explore my skills"
+                >
+                  <span className="laptop-screen">
+                    <span className="terminal-dots">● ● ●</span>
+                    <code>
+                      <span>const</span> developer = &#123;
+                      <br />
+                      &nbsp; creativity: <b>true</b>,<br />
+                      &nbsp; curiosity: <b>&quot;always&quot;</b>
+                      <br />
+                      &#125;;
+                    </code>
+                    <span className="terminal-status">● Ready to build.</span>
+                  </span>
+                  <span className="laptop-keyboard" />
+                  <span className="desk-object-label">My toolkit ↗</span>
+                </button>
+                <button
+                  className="notebook desk-object"
+                  onClick={() => setPanel("about")}
+                  aria-label="Open notebook to read about me"
+                >
+                  <span className="notebook-spine" />
+                  <span className="notebook-cover">
+                    A few
+                    <br />
+                    <em>words</em>
+                    <br />
+                    about me.<small>N / A</small>
+                  </span>
+                  <span className="desk-object-label">My story ↗</span>
+                </button>
+                <div className="coffee-cup" aria-hidden="true">
+                  <i />
+                </div>
+                <button
+                  className="business-card desk-object"
+                  onClick={() => setPanel("contact")}
+                  aria-label="Open contact card"
+                >
+                  <strong>Let’s create.</strong>
+                  <span>Nour Alhuda Alsheblac</span>
+                  <small>WEB DEVELOPER ↗</small>
+                </button>
+                <div className="pencil" aria-hidden="true" />
+              </div>
+              <p className="scene-hint">
+                The laptop, notebook, and card have a story to tell.
+              </p>
+            </div>
+          )}
+          <div className="floor" aria-hidden="true" />
         </div>
       </section>
-
-      {/* Projects */}
-<section id="projects" className="mx-auto max-w-7xl px-8 py-24">
-<p className="tracking-widest text-[#dba5b6]">03 / SELECTED WORK</p>
-<h2 className="mt-5 text-4xl font-bold">Featured Projects</h2>
-<div className="mt-12 grid gap-6 md:grid-cols-2">
-{[
-{
-title: "Personal Portfolio",
-image: "personal-portfolio.png",
-alt: "Homepage of the burgundy developer portfolio",
-description: "I built this responsive website with Next.js, TypeScript, and Tailwind CSS to showcase my projects and make it easy to get in touch.",
-source: "https://github.com/nouralhuda-dev/nouralhuda-portfolio",
-},
-{
-title: "Monster Arena",
-image: "monster-arena.png",
-alt: "Monster Arena battle code in Visual Studio Code",
-description: "A C++ console game where players build monster teams and use special abilities in turn-based battles against a computer opponent.",
-},
-].map((project) => (
-<article key={project.title} className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#35101c] to-[#171217] p-5 sm:p-8">
-<div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10">
-<Image
-src={`/projects/${project.image}`}
-alt={project.alt}
-fill
-sizes="(min-width: 768px) 45vw, 85vw"
-className="object-contain"
-/>
-</div>
-<h3 className="mt-6 text-2xl font-bold">{project.title}</h3>
-<p className="mt-4 text-gray-400">{project.description}</p>
-{project.source && (
-<a href={project.source} className="mt-6 inline-block text-[#dba5b6]">
-View Source Code
-</a>
-)}
-</article>
-))}
-</div>
-</section>{/* Contact */}
-      <section id="contact" className="bg-[#800020]/10 px-8 py-28 text-center">
-        <p className="tracking-widest text-[#dba5b6]">04 / CONTACT</p>
-
-        <h2 className="mt-5 text-5xl font-bold">
-          Let&apos;s Create Something Exceptional.
-        </h2>
-
-        <p className="mt-6 text-gray-400">
-          Open to career opportunities and professional connections.
+      <footer className="studio-footer">
+        <p>
+          DALLAS, TEXAS <span> / </span> OPEN TO POSSIBILITIES
         </p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-5">
-          <a
-            href="mailto:nouralhuda.dev@gmail.com"
-            className="rounded-xl bg-[#800020] px-8 py-4 transition hover:bg-[#a52a4d]"
+        <nav className="room-nav" aria-label="Explore the portfolio">
+          <button
+            aria-pressed={room === "gallery"}
+            onClick={() => setRoom("gallery")}
           >
-            Email Me
-          </a>
-
-          <a
-            href="https://github.com/nouralhuda-dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl border border-[#ce829a] px-8 py-4 transition hover:bg-white/10"
+            <span aria-hidden="true">▥</span> Project gallery
+          </button>
+          <button
+            aria-pressed={room === "desk"}
+            onClick={() => setRoom("desk")}
           >
-            View GitHub
-          </a>
-        </div>
-      </section>
-
-      <footer className="border-t border-white/10 p-8 text-center text-sm text-gray-500">
-        © 2026 Nour Alhuda Alsheblac | Designed with purpose.
+            <span aria-hidden="true">▱</span> My desk
+          </button>
+          <button onClick={() => setPanel("contact")}>
+            <span aria-hidden="true">↗</span> Contact
+          </button>
+        </nav>
+        <span className="footer-signature">Made with intention. © 2026</span>
       </footer>
-
+      <dialog
+        ref={dialog}
+        className={`detail-dialog ${panel === "about" ? "notebook-dialog" : ""}`}
+        onCancel={() => setPanel(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setPanel(null);
+        }}
+        aria-labelledby="panel-title"
+      >
+        <div className="dialog-shell">
+          <button
+            className="dialog-close"
+            onClick={() => setPanel(null)}
+            aria-label="Close details"
+          >
+            ×
+          </button>
+          {panel === "project" && (
+            <article className="project-detail">
+              <div className="project-visual">
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  fill
+                  sizes="(min-width: 850px) 50vw, 90vw"
+                  className="project-screenshot"
+                />
+              </div>
+              <div className="project-copy">
+                <p className="eyebrow">{project.category}</p>
+                <h2 id="panel-title">{project.title}</h2>
+                <p>{project.description}</p>
+                <ul className="skill-tags">
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                {project.source && (
+                  <a
+                    className="solid-link"
+                    href={project.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View source code <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                <div className="project-pagination">
+                  <button
+                    onClick={() =>
+                      setProjectIndex(
+                        (projectIndex + projects.length - 1) % projects.length,
+                      )
+                    }
+                    aria-label="Previous project"
+                  >
+                    ←
+                  </button>
+                  <span aria-live="polite">
+                    {String(projectIndex + 1).padStart(2, "0")} /{" "}
+                    {String(projects.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    onClick={() =>
+                      setProjectIndex((projectIndex + 1) % projects.length)
+                    }
+                    aria-label="Next project"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </article>
+          )}
+          {panel === "about" && (
+            <article className="about-detail">
+              <div className="about-monogram" aria-hidden="true">
+                N<span>A.</span>
+                <small>THE PERSON BEHIND THE PIXELS</small>
+              </div>
+              <div className="panel-copy">
+                <p className="eyebrow">01 / A LITTLE ABOUT ME</p>
+                <h2 id="panel-title">
+                  Technology meets
+                  <br />
+                  <em>creativity.</em>
+                </h2>
+                <p>
+                  I’m Nour Alhuda Alsheblac, a web developer based in Dallas,
+                  Texas. I enjoy turning ideas into thoughtful digital
+                  experiences, solving problems, and building user-friendly
+                  software.
+                </p>
+                <p>
+                  My work brings together a love of design and a curiosity for
+                  how things work.
+                </p>
+                <div className="education-note">
+                  <span>EDUCATION</span>
+                  <strong>Software Engineering</strong>
+                  <p>Dallas College</p>
+                </div>
+                <button
+                  className="text-link"
+                  onClick={() => setPanel("skills")}
+                >
+                  Explore my toolkit ↗
+                </button>
+              </div>
+            </article>
+          )}
+          {panel === "skills" && (
+            <article className="panel-copy toolkit-detail">
+              <p className="eyebrow">02 / THE DEVELOPER’S TOOLKIT</p>
+              <h2 id="panel-title">
+                Ideas need
+                <br />
+                <em>the right tools.</em>
+              </h2>
+              <p>
+                The technologies I use to bring digital experiences to life.
+              </p>
+              <ul className="toolkit-grid">
+                {skills.map((skill, index) => (
+                  <li key={skill}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+              <button
+                className="text-link"
+                onClick={() => {
+                  setPanel(null);
+                  setRoom("gallery");
+                  setDoorsOpen(true);
+                }}
+              >
+                See the tools at work ↗
+              </button>
+            </article>
+          )}
+          {panel === "contact" && (
+            <article className="panel-copy contact-detail">
+              <p className="eyebrow">03 / LET’S CONNECT</p>
+              <h2 id="panel-title">
+                Good things start
+                <br />
+                <em>with a hello.</em>
+              </h2>
+              <p>
+                Have an idea in mind? I’m open to career opportunities and
+                professional connections.
+              </p>
+              <a
+                className="contact-email"
+                href="mailto:nouralhuda.dev@gmail.com"
+              >
+                nouralhuda.dev@gmail.com <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                className="text-link"
+                href="https://github.com/nouralhuda-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Find me on GitHub ↗
+              </a>
+              <span className="contact-signature">Nour Alhuda Alsheblac</span>
+            </article>
+          )}
+        </div>
+      </dialog>
+      <noscript>
+        <div className="no-script">
+          <h2>Nour Alhuda Alsheblac — Web Developer</h2>
+          <p>
+            Based in Dallas, Texas. My projects include a Next.js personal
+            portfolio and Monster Arena, a C++ console game. Enable JavaScript
+            to explore the interactive studio.
+          </p>
+          <a href="https://github.com/nouralhuda-dev">View my work on GitHub</a>
+          <a href="mailto:nouralhuda.dev@gmail.com">Email me</a>
+        </div>
+      </noscript>
     </main>
   );
 }
