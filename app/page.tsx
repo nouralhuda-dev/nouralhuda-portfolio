@@ -3,6 +3,31 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 const projects = [
   {
+    title: "FORNELIO",
+    category: "INTERACTIVE WEB EXPERIENCE",
+    image: "/fornelio/assets/margherita.png",
+    alt: "FORNELIO’s black and red pizza restaurant concept",
+    caption: "Original fictional brand · Interactive restaurant & demo ordering",
+    previewType: "restaurant",
+    role: "Creative direction, visual design & frontend implementation",
+    contributions: [
+      "Developed an original pizza brand, logo, and responsive black-and-red visual identity.",
+      "Choreographed a preparation sequence with a sauce ladle, grated cheese, and basil garnish.",
+      "Built a nine-pizza menu with size selection, extras, a persistent cart, and demo checkout.",
+    ],
+    focus:
+      "Combining a cinematic first impression with an accessible, usable ordering experience, including reduced-motion support and mobile layouts.",
+    outcome:
+      "A complete browser experience visitors can explore from the first ingredient to a demo order confirmation. The restaurant is fictional; no payment is collected.",
+    live: "/fornelio/index.html",
+    description:
+      "A fictional pizzeria brought to life through a detailed cooking sequence, an interactive menu, and a complete demo ordering flow.",
+    tags: ["HTML", "CSS", "JavaScript", "Motion Design"],
+    source: "https://github.com/nouralhuda-dev/nouralhuda-portfolio/tree/main/public/fornelio",
+    overview:
+      "A standalone restaurant concept hosted directly inside this portfolio, with original visuals, responsive layouts, and browser-local ordering interactions.",
+  },
+  {
     title: "Personal Portfolio",
     category: "WEB DEVELOPMENT",
     image:
@@ -141,7 +166,14 @@ export default function Home(){
   <section className="work-section" id="projects" aria-labelledby="work-title">
    <div className="wrap section"><div className="section-heading" data-reveal><div><p className="eyebrow">SELECTED WORK</p><h2 id="work-title">From an idea<br/>to <em>something real.</em></h2></div><p>Different challenges.<br/>The same attention to detail.</p></div>
     <div className="project-list">{projects.map((p,index)=><article className={`project-card project-${index}`} key={p.title} data-reveal>
-     <figure className={`project-visual ${p.previewType}`}><div className="preview-top"><span>{p.previewType==="code"?"MONSTER ARENA / C++":"NOUR / PERSONAL PORTFOLIO"}</span><span aria-hidden="true">● ● ●</span></div><div className="screenshot-wrap"><Image src={p.image} alt={p.alt} width={1348} height={754} unoptimized className="project-screenshot"/></div><figcaption>{p.caption}</figcaption></figure>
+     <figure className={`project-visual ${p.previewType}`}>
+      <div className="preview-top"><span>{p.previewType==="restaurant"?"FORNELIO / RESTAURANT CONCEPT":p.previewType==="code"?"MONSTER ARENA / C++":"NOUR / PERSONAL PORTFOLIO"}</span><span aria-hidden="true">● ● ●</span></div>
+      <div className="screenshot-wrap">{p.previewType==="restaurant" ? <div className="fornelio-mini-site">
+       <div className="fornelio-mini-nav"><Image src="/fornelio/assets/fornelio-logo.png" alt="FORNELIO Pizza Concept" width={2172} height={724} unoptimized/><span>THE MENU · THE RITUAL</span></div>
+       <div className="fornelio-mini-content"><div className="fornelio-mini-copy"><span>PIZZA, IMAGINED.</span><p>A little char.<br/><em>A lot of character.</em></p><span className="fornelio-mini-cta">Explore the menu</span></div><Image src={p.image} alt={p.alt} width={1280} height={1280} unoptimized className="fornelio-mini-pizza"/></div>
+      </div> : <Image src={p.image} alt={p.alt} width={1348} height={754} unoptimized className="project-screenshot"/>}</div>
+      <figcaption>{p.caption}</figcaption>
+     </figure>
      <div className="project-copy"><p className="eyebrow">{p.category}</p><h3>{p.title}</h3><p>{p.description}</p><div className="role"><span>MY ROLE</span><strong>{p.role}</strong></div><ul className="tags" aria-label="Technologies">{p.tags.map(t=><li key={t}>{t}</li>)}</ul>
       <details className="project-details"><summary>Inside the project <span aria-hidden="true">+</span></summary><div><h4>What I built</h4><ul>{p.contributions.map(c=><li key={c}>{c}</li>)}</ul><h4>Implementation focus</h4><p>{p.focus}</p><h4>Outcome</h4><p>{p.outcome}</p></div></details>
       <div className="project-links">{p.live && <a className="button pale" href={p.live} target="_blank" rel="noopener noreferrer">Visit website</a>}{p.source && <a className="quiet-link" href={p.source} target="_blank" rel="noopener noreferrer">View source code</a>}{!p.live && <span className="console-note">Console application · Browser edition in development</span>}</div>
